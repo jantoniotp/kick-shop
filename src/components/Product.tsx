@@ -2,6 +2,7 @@ import { Dispatch } from 'react'
 import type { ProductCatalog } from '../types'
 import type { CartActions } from '../reducers/cart-reducer'
 import WhatsAppButton from './WhatsAppButton'
+import { productImageUrl } from '../utils/image'
 
 type ProductProps = {
     product : ProductCatalog,
@@ -18,7 +19,7 @@ export default function Product({product/*, dispatch*/} : ProductProps) {
                 <div className="product-card__image">
                     <img
                         className="product-image"
-                        src={`/img/${image}.webp`}
+                        src={productImageUrl(image)}
                         loading="lazy"
                         alt={name}
                     />
