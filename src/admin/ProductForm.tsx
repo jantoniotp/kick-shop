@@ -116,18 +116,36 @@ export function ProductForm({ product, onCancel, onSaved }: ProductFormProps) {
                     <p className="admin-hint">Deja en 0 las tallas que no se ofrecen; no aparecerán en la tienda.</p>
                     <div className="admin-stock-grid">
                         {heelSizes.map((size) => (
-                            <label key={size.id} className={`admin-stock-input ${stock[size.id] > 0 ? 'is-active' : ''}`}>
-                                <span>{size.name}</span>
-                                <input
-                                    type="number"
-                                    min="0"
-                                    step="1"
-                                    inputMode="numeric"
-                                    value={stock[size.id]}
-                                    onFocus={(e) => e.target.select()}
-                                    onChange={(e) => updateStock(size.id, e.target.value)}
-                                />
-                            </label>
+                            <div key={size.id} className={`admin-stock-input ${stock[size.id] > 0 ? 'is-active' : ''}`}>
+                                <label htmlFor={`stock-${size.id}`}>{size.name}</label>
+                                <div className="admin-stepper">
+                                    <button
+                                        type="button"
+                                        aria-label={`Restar una pieza a talla ${size.name}`}
+                                        onClick={() => updateStock(size.id, String(stock[size.id] - 1))}
+                                        disabled={stock[size.id] === 0}
+                                    >
+                                        −
+                                    </button>
+                                    <input
+                                        id={`stock-${size.id}`}
+                                        type="number"
+                                        min="0"
+                                        step="1"
+                                        inputMode="numeric"
+                                        value={stock[size.id]}
+                                        onFocus={(e) => e.target.select()}
+                                        onChange={(e) => updateStock(size.id, e.target.value)}
+                                    />
+                                    <button
+                                        type="button"
+                                        aria-label={`Sumar una pieza a talla ${size.name}`}
+                                        onClick={() => updateStock(size.id, String(stock[size.id] + 1))}
+                                    >
+                                        +
+                                    </button>
+                                </div>
+                            </div>
                         ))}
                     </div>
                 </div>

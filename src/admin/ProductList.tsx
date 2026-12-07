@@ -93,8 +93,8 @@ export function ProductList({ onCreate, onEdit, onNotice }: ProductListProps) {
                                                 <span>{product.name}</span>
                                             </div>
                                         </td>
-                                        <td className="admin-nowrap">${product.price}</td>
-                                        <td>
+                                        <td className="admin-nowrap admin-cell-price">${product.price}</td>
+                                        <td className="admin-cell-stock">
                                             <div className="admin-stock">
                                                 {heelSizes.filter((s) => stock[s.id] !== undefined).map((s) => (
                                                     <span key={s.id} className={`admin-stock__tag ${stock[s.id] === 0 ? 'is-out' : ''}`}>
@@ -104,7 +104,7 @@ export function ProductList({ onCreate, onEdit, onNotice }: ProductListProps) {
                                                 {Object.keys(stock).length === 0 && <span className="admin-muted">Sin tallas</span>}
                                             </div>
                                         </td>
-                                        <td>
+                                        <td className="admin-cell-total" data-label="Total en stock">
                                             <span className={`admin-badge ${total === 0 ? 'admin-badge--out' : total <= 3 ? 'admin-badge--low' : ''}`}>
                                                 {total}
                                             </span>
