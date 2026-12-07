@@ -753,10 +753,16 @@ button:not(:disabled),
   }
 }
 .header {
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("/img/header.webp");
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("/img/header.webp");
   background-position: 50%;
   background-size: cover;
   position: relative;
+}
+.header__logo {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  text-align: center;
 }
 .header .header-guitarra {
   display: none;
