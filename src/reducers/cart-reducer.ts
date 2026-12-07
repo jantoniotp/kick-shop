@@ -1,4 +1,3 @@
-import { db } from "../data/db";
 import { CartItem, Product } from "../types";
 
 export type CartActions = 
@@ -9,7 +8,6 @@ export type CartActions =
     { type: 'clear-cart' }
 
 export type CartState = {
-    data: Product[]
     cart: CartItem[]
 }
 
@@ -19,7 +17,6 @@ const initialCart = () : CartItem[] => {
 }
 
 export const initialState : CartState = {
-    data: db,
     cart: initialCart()
 }
 

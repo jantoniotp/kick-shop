@@ -13,34 +13,40 @@ export default function Product({product/*, dispatch*/} : ProductProps) {
     const { name, image, description, price, sizes } = product
 
     return (
-        <div className="col-12 col-md-6 col-lg-4 my-4 d-flex">
+        <div className="col-12 col-sm-6 col-lg-4 col-xl-3 d-flex">
             <div className="product-card">
                 <div className="product-card__image">
                     <img
                         className="product-image"
                         src={`/img/${image}.webp`}
+                        loading="lazy"
                         alt={name}
                     />
                 </div>
                 <div className="product-card__body">
-                    <h3 className="text-black fw-bold text-uppercase title-product fs-4">{name}</h3>
+                    <h3 className="product-card__title">{name}</h3>
                     <p className="product-card__desc">{description}</p>
 
-                    <div className="sizes mb-2">
-                        <strong>Tallas disponibles:</strong>
-                        <ul style={{ paddingLeft: '1rem', marginBottom: '0.5rem', marginTop: '0.25rem' }}>
+                    <div className="product-card__sizes">
+                        <span className="product-card__sizes-label">Tallas disponibles</span>
+                        <ul className="size-list">
                             {[...sizes]
                                 .sort((a, b) => parseFloat(a.name.replace('#', '')) - parseFloat(b.name.replace('#', '')))
-                                .map((size, index) => (
-                                    <li key={index}>
-                                        Talla {size.name} — Stock: {size.stock}
+                                .map((size) => (
+                                    <li
+                                        key={size.name}
+                                        className={`size-tag ${size.stock > 0 ? '' : 'size-tag--out'}`}
+                                        title={size.stock > 0 ? `${size.stock} disponibles` : 'Agotada'}
+                                    >
+                                        {size.name}
+                                        <span className="size-tag__stock">{size.stock > 0 ? size.stock : 'agotada'}</span>
                                     </li>
                                 ))}
                         </ul>
                     </div>
 
                     <div className="product-card__footer">
-                        <p className="fw-black text-primary fs-3 mb-2">${price}</p>
+                        <p className="product-card__price">${price}</p>
                         <WhatsAppButton productName={name} />
                     </div>
                 </div>

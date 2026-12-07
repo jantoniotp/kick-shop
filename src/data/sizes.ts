@@ -1,12 +1,5 @@
 import type { Size } from "../types";
 
-export const jacketSizes : Size[] = [
-    { id: '1', name: 'Extra chica' },
-    { id: '2', name: 'Chica' },
-    { id: '3', name: 'Mediana' },
-    { id: '4', name: 'Grande' }
-];
-
 export const heelSizes : Size[] = [
     { id: '5', name: '#2' },
     { id: '6', name: '#3' },
