@@ -2,6 +2,9 @@ import { useMemo, Dispatch } from "react"
 import type { CartItem } from "../types"
 import type { CartActions } from "../reducers/cart-reducer"
 
+// El carrito está oculto por ahora; cambiar a true para volver a mostrarlo.
+const SHOW_CART = false
+
 type HeaderProps = {
     cart: CartItem[]
     dispatch: Dispatch<CartActions>
@@ -15,12 +18,13 @@ export default function Header({ cart,  dispatch } : HeaderProps ) {
     return (
         <header className="py-5 header">
             <div className="container-xl">
-                <div className="row justify-content-center justify-content-md-between">
-                    <div className="col-8 col-md-3">
-                        <a href="index.html">
-                            <img className="img-fluid" src="/img/logo.png" alt="imagen logo" />
+                <div className="row justify-content-center">
+                    <div className="header__logo">
+                        <a href="/">
+                            <img className="img-fluid" src="/img/logo.png" alt="KickShop" />
                         </a>
                     </div>
+                    {SHOW_CART && (
                     <nav className="col-md-6 a mt-5 d-flex align-items-start justify-content-end">
                         <div 
                             className="carrito"
@@ -98,6 +102,7 @@ export default function Header({ cart,  dispatch } : HeaderProps ) {
                             </div>
                         </div>
                     </nav>
+                    )}
                 </div>
             </div>
         </header>
